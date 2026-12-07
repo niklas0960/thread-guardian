@@ -2,7 +2,7 @@
   "domain": "thread_guardian",
   "name": "Thread Monitor",
   "after_dependencies": ["matter", "hassio"],
-  "codeowners": ["@dein-github-name"],
+  "codeowners": ["@niklas0960"],
   "config_flow": true,
   "documentation": "https://github.com/dein-github-name/thread-guardian",
   "iot_class": "local_polling",
