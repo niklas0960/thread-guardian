@@ -1,0 +1,44 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Thread Monitor einrichten",
+        "description": "Überwacht alle Matter/Thread-Geräte nach Etagen & Räumen und heilt Ausfälle automatisch.",
+        "data": {
+          "auto_heal": "Vollautomatische Selbstheilung aktivieren",
+          "offline_wait_minutes": "Wartezeit bis Stufe 1 startet (Minuten)",
+          "stage2_wait_minutes": "Wartezeit nach Matter-Reload bis Stufe 2 (Minuten)",
+          "otbr_enabled": "Stufe 2: OpenThread Border Router Add-on automatisch neu starten",
+          "otbr_slug": "Name (Slug) des OTBR Add-ons",
+          "otbr_wait_minutes": "Wartezeit nach OTBR-Neustart auf Sensoren (Minuten)",
+          "cooldown_minutes": "Sperrzeit (Cooldown) zwischen Heilungen (Minuten)",
+          "battery_threshold": "Batterie-Warnschwelle (%)",
+          "zombie_hours": "Eingefrorene Sensoren melden nach (Stunden ohne Update)",
+          "notify_service": "Optional: Push-Dienst nur falls Heilung scheitert (z. B. notify.mobile_app_handy)"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Thread Monitor ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Thread Monitor Optionen",
+        "data": {
+          "auto_heal": "Vollautomatische Selbstheilung aktivieren",
+          "offline_wait_minutes": "Wartezeit bis Stufe 1 startet (Minuten)",
+          "stage2_wait_minutes": "Wartezeit nach Matter-Reload bis Stufe 2 (Minuten)",
+          "otbr_enabled": "Stufe 2: OpenThread Border Router Add-on automatisch neu starten",
+          "otbr_slug": "Name (Slug) des OTBR Add-ons",
+          "otbr_wait_minutes": "Wartezeit nach OTBR-Neustart auf Sensoren (Minuten)",
+          "cooldown_minutes": "Sperrzeit (Cooldown) zwischen Heilungen (Minuten)",
+          "battery_threshold": "Batterie-Warnschwelle (%)",
+          "zombie_hours": "Eingefrorene Sensoren melden nach (Stunden ohne Update)",
+          "notify_service": "Optional: Push-Dienst nur falls Heilung scheitert (z. B. notify.mobile_app_handy)"
+        }
+      }
+    }
+  }
+}
