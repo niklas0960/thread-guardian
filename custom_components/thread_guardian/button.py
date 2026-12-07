@@ -14,17 +14,17 @@ from .coordinator import ThreadGuardianCoordinator
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     coordinator: ThreadGuardianCoordinator = hass.data[DOMAIN][entry.entry_id]
-    async_add_entities([ThreadHealButton(coordinator, entry)])
+    async_add_entities([
+        ThreadHealButton(coordinator, entry),
+        ThreadDisableGhostsButton(coordinator, entry),
+    ])
 
 
-class ThreadHealButton(CoordinatorEntity[ThreadGuardianCoordinator], ButtonEntity):
+class BaseThreadButton(CoordinatorEntity[ThreadGuardianCoordinator], ButtonEntity):
     _attr_has_entity_name = True
-    _attr_name = "Heilung starten"
-    _attr_icon = "mdi:restart"
 
     def __init__(self, coordinator: ThreadGuardianCoordinator, entry: ConfigEntry) -> None:
         super().__init__(coordinator)
-        self._attr_unique_id = f"{entry.entry_id}_heal_button"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name="Thread Monitor",
@@ -32,5 +32,26 @@ class ThreadHealButton(CoordinatorEntity[ThreadGuardianCoordinator], ButtonEntit
             model="Matter & Thread Wächter",
         )
 
+
+class ThreadHealButton(BaseThreadButton):
+    _attr_name = "Heilung starten"
+    _attr_icon = "mdi:restart"
+
+    def __init__(self, coordinator: ThreadGuardianCoordinator, entry: ConfigEntry) -> None:
+        super().__init__(coordinator, entry)
+        self._attr_unique_id = f"{entry.entry_id}_heal_button"
+
     async def async_press(self) -> None:
         self.coordinator.async_trigger_manual_heal()
+
+
+class ThreadDisableGhostsButton(BaseThreadButton):
+    _attr_name = "Geister ausblenden"
+    _attr_icon = "mdi:ghost-off"
+
+    def __init__(self, coordinator: ThreadGuardianCoordinator, entry: ConfigEntry) -> None:
+        super().__init__(coordinator, entry)
+        self._attr_unique_id = f"{entry.entry_id}_disable_ghosts_button"
+
+    async def async_press(self) -> None:
+        await self.coordinator.async_disable_ghosts()
