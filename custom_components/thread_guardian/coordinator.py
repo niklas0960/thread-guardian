@@ -90,9 +90,9 @@ class ThreadGuardianCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             total_devices += 1
             device = dev_reg.async_get(dev_id)
             dev_name = (device.name_by_user or device.name) if device else dev_id
-            area = area_reg.async_get(device.area_id) if (device and device.area_id) else None
+            area = area_reg.async_get_area(device.area_id) if (device and device.area_id) else None
             area_name = area.name if area else "Ohne Raum"
-            floor = floor_reg.async_get(area.floor_id) if (area and area.floor_id) else None
+            floor = floor_reg.async_get_floor(area.floor_id) if (area and area.floor_id) else None
             floor_name = floor.name if floor else "Ohne Etage"
 
             live = dead = 0
